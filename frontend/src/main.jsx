@@ -614,7 +614,18 @@ function App() {
 
   return <div className={`app ${collapsed?'collapsed':''}`}>
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>XviSion</strong></div></div>
+      <div className="brand">
+  <div className="brand-mark">
+    <img
+      src="/xvisionlogo.png"
+      alt="XviSion"
+      className="brand-logo"
+    />
+  </div>
+  <div>
+    <strong>XviSion</strong>
+  </div>
+</div>
       <button className="collapse" onClick={()=>setCollapsed(!collapsed)}>{collapsed?<ChevronRight/>:<ChevronLeft/>}</button>
       <nav>{nav.map(([name,Icon])=><button className={page===name?'active':''} key={name} onClick={()=>setPage(name)}><Icon size={19}/><span>{name}</span></button>)}</nav>
       <div className="sidebar-bottom"><div className="system-pill"><span className="live-dot"/> <span>AI ENGINE ONLINE</span></div><div className="profile"><div className="avatar">{user.name?.[0]?.toUpperCase() || 'O'}</div><div><b>{user.name || 'Operator'}</b><span>{user.email}</span></div><button className="logout-btn" title="Logout" onClick={logout}><LogOut size={16}/></button></div></div>
