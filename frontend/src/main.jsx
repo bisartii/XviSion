@@ -66,7 +66,7 @@ function CameraScene() {
   )
 }
 
-function Overview({ stats, events = [], detections = [] }) {
+function Overview({ stats, events = [], detections = [], user })  {
   const recognizedPct = (stats.faces_detected + stats.unknown_today) > 0
     ? Math.round((stats.recognized_today / Math.max(stats.recognized_today + stats.unknown_today, 1)) * 100)
     : 0
@@ -76,7 +76,10 @@ function Overview({ stats, events = [], detections = [] }) {
       <Glass className="hero-panel">
         <div>
           <div className="eyebrow">COMMAND CENTER</div>
-          <h1>Good evening, <span>Operator.</span></h1>
+          <h1>
+  Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'},
+  <span> {user?.name || 'Operator'}</span> 
+</h1>
           <p>XviSion is actively processing live camera data.</p>
           <div className="hero-statuses">
             <Badge>{stats.camera_running ? 'AI ENGINE ONLINE' : 'CAMERA OFFLINE'}</Badge>
@@ -604,7 +607,7 @@ function App() {
   }
 
   const content = {
-    Overview: <Overview stats={dashboard} events={backendEvents} detections={dashboard.detections}/>,
+    Overview: <Overview stats={dashboard} events={backendEvents} detections={dashboard.detections} user={user}/>,
     'Live Monitor': <LiveMonitor stats={dashboard}/>,
     People: <People people={backendPeople} refreshPeople={refreshPeople}/>,
     Events: <Events events={backendEvents}/>,
